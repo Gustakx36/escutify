@@ -1,0 +1,8 @@
+[project]
+name = "escutify-api"
+version = "1.0.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

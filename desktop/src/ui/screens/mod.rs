@@ -1,0 +1,17 @@
+pub mod access;
+pub mod add_playlist;
+pub mod artist;
+pub mod catalog;
+pub mod choose_version;
+pub mod download_queue;
+pub mod home;
+pub mod library;
+pub mod liked;
+pub mod now_playing;
+pub mod person;
+pub mod playlist;
+pub mod queue;
+pub mod radio;
+pub mod search;
+pub mod settings;
+pub mod setup;

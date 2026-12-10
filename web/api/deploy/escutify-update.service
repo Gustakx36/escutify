@@ -1,0 +1,13 @@
+# /etc/systemd/system/escutify-update.service (roda todo dia pelo escutify-update.timer)
+# O YouTube muda e quebra versões antigas do yt-dlp. O servidor não compila mais imagem:
+# atualiza os dois pacotes dentro do container que está rodando e reinicia só se mudou algo.
+# (Um ./subir.sh novo volta às versões da imagem, que já vêm atualizadas do build.)
+[Unit]
+Description=Atualiza yt-dlp/ytmusicapi do Escutify dentro do container
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=10min
+ExecStart=/bin/sh -c 'antes=$$(docker exec escutify pip freeze); docker exec escutify pip install -q --no-cache-dir -U "yt-dlp[default]" ytmusicapi; depois=$$(docker exec escutify pip freeze); if [ "$$antes" = "$$depois" ]; then echo "yt-dlp/ytmusicapi já estavam atualizados"; else echo "versões novas: reiniciando o escutify"; docker restart escutify; fi'

@@ -1,0 +1,1 @@
+"""Escutify Discord bot."""

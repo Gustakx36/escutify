@@ -1,0 +1,21 @@
+# Lançador do Escutify para Linux: o executável único que vai para a loja (linux/escutify<versão>).
+# Leva o app de verdade dentro (include_bytes) e não depende de GTK/WebKit, então consegue rodar
+# numa máquina sem eles e pedir a instalação. Gerado por desktop/scripts/build-linux.sh.
+[package]
+name = "escutify-linux"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "escutify"
+path = "main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

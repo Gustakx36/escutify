@@ -1,0 +1,214 @@
+:root {
+  --bg: #050706;
+  --bg-raised: #0b0f0d;
+  --surface: #111613;
+  --surface-high: #182019;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f1f6f2;
+  --text-muted: #a0aba4;
+  --text-faint: #5f6a63;
+  --danger: #ff5d6c;
+  --warning: #ffc145;
+  --accent: #62f27a;
+  --accent-deep: #17652d;
+  --accent-ink: #03140a;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --tab: 64px;
+  --mini: 0px;
+  --safe: env(safe-area-inset-bottom, 0px);
+  --chrome: calc(var(--tab) + var(--mini) + var(--safe));
+  --font: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", var(--font);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #020303;
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+html.kb .phone { --tab: 0px; --mini: 0px; }
+html.kb .chrome { display: none; }
+
+.stage {
+  height: 100dvh;
+  width: 100%;
+  background: var(--bg);
+}
+
+.phone {
+  --mini: 0px;
+  --side: 0px;
+  --player: 0px;
+  width: 100%;
+  height: 100dvh;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone.has-mini { --mini: 72px; }
+/* recalculado aqui: no :root o --chrome já sai resolvido com --mini = 0 e não enxerga o mini player */
+.phone { --chrome: calc(var(--tab) + var(--mini) + var(--safe)); }
+
+.phone-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: screen-in 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-body > * {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.screen-fill {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.phone-body > .pane {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.pane {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.pane::-webkit-scrollbar { width: 8px; }
+.pane::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.pane::-webkit-scrollbar-track { background: transparent; }
+
+/* espaço no fim das listas para o mini player + abas não cobrirem o último item.
+   Espaçador (e não padding): o Safari nem sempre respeita padding-bottom em área com rolagem */
+.pad-bottom::after { content: ""; display: block; height: calc(var(--chrome) + 40px); }
+
+.rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  padding: 0 16px 6px;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; flex: 0 0 auto; }
+/* com mouse o snap brigaria com a rolagem pela roda (Rail em rows.tsx) */
+@media (hover: hover) and (pointer: fine) { .rail { scroll-snap-type: none; } }
+
+.display {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.15;
+}
+.title { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.subtitle { font-size: 1rem; font-weight: 600; margin: 0; }
+.body-strong { font-size: 0.95rem; font-weight: 600; }
+.caption { font-size: 0.8rem; color: var(--text-muted); line-height: 1.3; }
+.overline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.muted { color: var(--text-muted); }
+.faint { color: var(--text-faint); }
+.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clamp2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  flex-shrink: 0;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.06); }
+.icon-btn:active { transform: scale(0.94); }
+
+.btn-primary, .btn-secondary {
+  height: 48px;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  width: 100%;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-secondary { background: var(--surface-high); color: var(--text); }
+.btn-primary, .btn-secondary { transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease; }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary:active:not(:disabled), .btn-secondary:active { transform: scale(0.97); }
+
+.chip {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text);
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chip:active { transform: scale(0.96); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.hidden-audio { display: none; }

@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup do banco do Escutify no storagebox
+
+[Service]
+Type=oneshot
+User=escutify
+Group=escutify
+ExecStart=/opt/escutify/venv/bin/python /opt/escutify/api/deploy/backup_db.py /var/lib/escutify/escutify.db /mnt/storagebox/Escutify/backups

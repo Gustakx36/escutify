@@ -1,0 +1,10 @@
+[Unit]
+Description=Atualização diária do yt-dlp do Escutify
+
+[Timer]
+OnCalendar=*-*-* 05:10:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

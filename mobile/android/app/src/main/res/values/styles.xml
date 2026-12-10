@@ -1,0 +1,12 @@
+<resources>
+
+    <!-- Tema escuro desde o primeiro frame: sem flash branco ao abrir -->
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <item name="android:windowBackground">@color/escutify_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/escutify_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+</resources>

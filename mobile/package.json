@@ -1,0 +1,51 @@
+{
+  "name": "escutify",
+  "version": "1.7.0",
+  "private": true,
+  "scripts": {
+    "start": "react-native start",
+    "android": "react-native run-android",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "dev:phone": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 phone start",
+    "dev:phonefull": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 phone full",
+    "dev:device": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 device full",
+    "apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/netinfo": "11.4.1",
+    "@react-navigation/bottom-tabs": "7.2.0",
+    "@react-navigation/native": "7.0.14",
+    "@react-navigation/native-stack": "7.2.0",
+    "lucide-react-native": "1.61.0",
+    "react": "18.3.1",
+    "react-native": "0.75.4",
+    "react-native-blob-util": "0.21.2",
+    "react-native-linear-gradient": "2.8.3",
+    "react-native-safe-area-context": "4.14.1",
+    "react-native-screens": "4.4.0",
+    "react-native-svg": "15.15.5",
+    "react-native-track-player": "4.1.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@babel/runtime": "^7.20.0",
+    "@react-native/babel-preset": "0.75.4",
+    "@react-native/eslint-config": "0.75.4",
+    "@react-native/metro-config": "0.75.4",
+    "@react-native/typescript-config": "0.75.4",
+    "@types/react": "^18.2.6",
+    "eslint": "^8.19.0",
+    "prettier": "2.8.8",
+    "typescript": "5.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "overrides": {
+    "@react-navigation/elements": "2.2.5",
+    "@react-navigation/native": "7.0.14"
+  }
+}

@@ -1,0 +1,33 @@
+[Unit]
+Description=Escutify API (streaming + cache no storagebox)
+After=network-online.target remote-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=escutify
+Group=escutify
+EnvironmentFile=/etc/escutify/escutify.env
+# deno (/usr/local/bin) precisa estar no PATH: o yt-dlp usa para os desafios JS do YouTube
+Environment=PATH=/opt/escutify/venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/var/lib/escutify
+Environment=DENO_DIR=/var/lib/escutify/deno
+WorkingDirectory=/opt/escutify/api
+# UM worker só: os downloads em andamento vivem na memória do processo
+ExecStart=/opt/escutify/venv/bin/uvicorn escutify.main:create_app --factory --host 127.0.0.1 --port 8710 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+# /var/lib/escutify (SQLite + staging) é criado e entregue ao usuário escutify
+StateDirectory=escutify
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# "-" = não falha se o storagebox não estiver montado no boot (a API detecta e só não salva)
+ReadWritePaths=-/mnt/storagebox/Escutify
+ReadWritePaths=-/etc/escutify/youtube-cookies.txt
+MemoryMax=1200M
+
+[Install]
+WantedBy=multi-user.target
